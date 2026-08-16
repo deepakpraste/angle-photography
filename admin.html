@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Admin Portal | Angle Photography</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Auth Protection Guard -->
+  <script src="js/auth.js"></script>
+</head>
+
+<body style="background: var(--bg-dark);">
+
+  <!-- Admin Navigation Header -->
+  <header class="admin-header">
+    <div class="container admin-nav">
+      <a href="index.html" class="brand-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#d4af37" style="width:32px; height:32px;">
+          <path
+            d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
+        </svg>
+        <div class="logo-text-wrapper">
+          <span class="logo-title" style="font-size: 1.1rem;">ANGLE</span>
+          <span class="logo-subtitle" style="font-size: 0.6rem;">STUDIO PORTAL <span
+              class="admin-badge">ADMIN</span></span>
+        </div>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="index.html" class="btn btn-outline-gold btn-sm"><i class="fas fa-external-link-alt"></i> View Main
+          Website</a>
+        <button id="admin-export-csv" class="btn btn-gold btn-sm"><i class="fas fa-file-csv"></i> Export CSV</button>
+        <button id="admin-logout-btn" class="btn btn-dark btn-sm"
+          style="color: #f87171; border-color: rgba(239,68,68,0.4);"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-bottom: 4rem;">
+
+    <!-- Stats Overview Cards -->
+    <div class="admin-stats-grid">
+      <!-- Total Bookings -->
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="admin-stat-info">
+          <h4>Total Bookings</h4>
+          <div class="value" id="stat-total-bookings">0</div>
+        </div>
+      </div>
+
+      <!-- New Leads -->
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fas fa-user-clock"></i></div>
+        <div class="admin-stat-info">
+          <h4>New Leads</h4>
+          <div class="value" id="stat-new-leads" style="color: #60a5fa;">0</div>
+        </div>
+      </div>
+
+      <!-- Confirmed Shoots -->
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fas fa-camera"></i></div>
+        <div class="admin-stat-info">
+          <h4>Confirmed</h4>
+          <div class="value" id="stat-confirmed" style="color: #4ade80;">0</div>
+        </div>
+      </div>
+
+      <!-- Completed Projects -->
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="admin-stat-info">
+          <h4>Completed</h4>
+          <div class="value" id="stat-completed" style="color: var(--gold-light);">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Controls Bar -->
+    <div class="admin-controls">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="admin-search" class="form-control" placeholder="Search client, phone, email, event...">
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <select id="admin-status-filter" class="form-control filter-select">
+          <option value="all">Filter Status: All</option>
+          <option value="new">New Leads</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Client Name</th>
+            <th>Phone</th>
+            <th>Event & Package</th>
+            <th>Event Date</th>
+            <th>Location & Venue</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="admin-table-body">
+          <!-- Populated dynamically via js/admin.js -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- JavaScript Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+
+</html>

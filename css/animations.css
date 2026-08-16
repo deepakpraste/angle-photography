@@ -1,0 +1,279 @@
+/* ==========================================================================
+   DEEPAK / ANGLE PHOTOGRAPHY - ANIMATIONS SYSTEM STYLESHEET
+   Scroll Reveals, 3D Tilts, Custom Lens Cursor, Scroll Progress, Shutter Micro-interactions
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SCROLL PROGRESS INDICATOR
+   -------------------------------------------------------------------------- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gold-gradient, linear-gradient(90deg, #f3cf65 0%, #d4af37 50%, #aa8211 100%));
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+  z-index: 1001;
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. AMBIENT BOKEH CANVAS OVERLAY
+   -------------------------------------------------------------------------- */
+#ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   3. CUSTOM CAMERA LENS CURSOR
+   -------------------------------------------------------------------------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease, transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--gold-light, #f3cf65);
+  box-shadow: 0 0 10px var(--gold-primary, #d4af37);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(243, 207, 101, 0.5);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+/* Cursor Viewfinder Crosshairs on Ring */
+.cursor-ring::before,
+.cursor-ring::after {
+  content: '';
+  position: absolute;
+  background: var(--gold-light, #f3cf65);
+  opacity: 0.5;
+  transition: all 0.25s ease;
+}
+.cursor-ring::before {
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.cursor-ring::after {
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+/* Active Hover State on Links / Buttons */
+body.cursor-hover .cursor-dot {
+  transform: translate(-50%, -50%) scale(0.4);
+  background-color: #ffffff;
+}
+
+body.cursor-hover .cursor-ring {
+  width: 54px;
+  height: 54px;
+  border-color: var(--gold-light, #f3cf65);
+  background: rgba(212, 175, 55, 0.12);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+body.cursor-hover .cursor-ring::before,
+body.cursor-hover .cursor-ring::after {
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   4. SCROLL REVEAL UTILITIES
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal.reveal-scale {
+  transform: scale(0.92) translateY(20px);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Stagger Delays for Grid Children */
+.stagger-parent .reveal:nth-child(1) { transition-delay: 0.05s; }
+.stagger-parent .reveal:nth-child(2) { transition-delay: 0.15s; }
+.stagger-parent .reveal:nth-child(3) { transition-delay: 0.25s; }
+.stagger-parent .reveal:nth-child(4) { transition-delay: 0.35s; }
+.stagger-parent .reveal:nth-child(5) { transition-delay: 0.45s; }
+.stagger-parent .reveal:nth-child(6) { transition-delay: 0.55s; }
+
+/* --------------------------------------------------------------------------
+   5. 3D CARD TILT & SHIMMER EFFECT
+   -------------------------------------------------------------------------- */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. KEN BURNS HERO & GALLERY ZOOM
+   -------------------------------------------------------------------------- */
+.slide-bg,
+.gallery-img,
+.about-image img {
+  transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+}
+
+.slide.active .slide-bg {
+  animation: kenBurns 12s infinite alternate ease-in-out;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. CAMERA SHUTTER FLASH MICRO-INTERACTION
+   -------------------------------------------------------------------------- */
+.shutter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shutter-overlay.flash {
+  animation: shutterFlash 0.35s ease-out forwards;
+}
+
+@keyframes shutterFlash {
+  0% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. HERO TYPOGRAPHY GLOW & REVEAL
+   -------------------------------------------------------------------------- */
+.hero-heading {
+  background: linear-gradient(135deg, #ffffff 0%, #f3cf65 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGlowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes textGlowPulse {
+  0% {
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+  }
+  100% {
+    filter: drop-shadow(0 0 25px rgba(243, 207, 101, 0.6));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. BUTTON MAGNETIC & PULSE EFFECTS
+   -------------------------------------------------------------------------- */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.btn-gold:active::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition: 0s;
+}
